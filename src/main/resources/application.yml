@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+magic-api:
+  #配置web页面入口
+  web: /magic/web
+  resource:
+    type: redis # 存储方式改为redis
+    prefix: magic-api   # 前缀
+    readonly: false #是否为只读模式
+  instanceId:
+    cluster:
+      channel: magic-api:notify:channel #redis 通道,此值为默认值
+  task:
+    thread-name-prefix: magic-task- #线程池名字前缀
+    pool:
+      size: 8 #线程池大小，默认值为CPU核心数
+    shutdown:
+      awaitTermination: false #关闭时是否等待任务执行完毕，默认为false
+      awaitTerminationPeriod: 10s # 关闭时最多等待任务执行完毕的时间
+  swagger:
+    version: 1.0
+    description: MagicAPI 接口信息
+    title: MagicAPI Swagger Docs
+    name: MagicAPI 接口
+    location: /v2/api-docs/magic-api/swagger2.json
+  security:
+    username: admin # 登录用的用户名
+    password: 123456 # 登录用的密码
+
+spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://47.76.76.98:3306/magic-api?allowMultiQueries=true&useUnicode=true&characterEncoding=UTF-8
+    username: root
+    password: root
+  redis:
+    host: 47.76.76.98
+    port: 6379
+    database: 0
+    password: redis
