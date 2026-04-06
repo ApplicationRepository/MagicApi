@@ -27,6 +27,7 @@ magic-api:
   security:
     username: admin # 登录用的用户名
     password: 123456 # 登录用的密码
+  throw-exception: true # 执行出错时，异常将抛出处理
 
 spring:
   mvc:
@@ -34,7 +35,7 @@ spring:
       matching-strategy: ant_path_matcher
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://47.76.76.98:3306/magic-api?allowMultiQueries=true&useUnicode=true&characterEncoding=UTF-8
+    url: jdbc:mysql://47.76.76.98:3306/magic_api?rewriteBatchedStatements=true&allowMultiQueries=true&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
     username: root
     password: root
   redis:
@@ -42,3 +43,8 @@ spring:
     port: 6379
     database: 0
     password: redis
+
+mybatis-plus:
+  configuration:
+    vfs-impl: com.baomidou.mybatisplus.autoconfigure.SpringBootVFS
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
